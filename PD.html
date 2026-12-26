@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nithin Margal | Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Nithin Margal, a computer science undergraduate. Shows skills, data and web projects, education and contact links on a single responsive page with a route-line project layout.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f8f5ff;--ink:#2a2140;--mute:#655a80;--line:#e0d8f3;--blue:#6a45c9;--amber:#d9628f;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#17122a;--ink:#f0ebfd;--mute:#b5aad3;--line:#372d58;--blue:#b9a2ff;--amber:#ff9dbd;--on:#17122a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#17122a;--ink:#f0ebfd;--mute:#b5aad3;--line:#372d58;--blue:#b9a2ff;--amber:#ff9dbd;--on:#17122a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font:1.08rem/1.6 "Source Sans 3",system-ui,sans-serif}
+.wrap{max-width:62rem;margin:auto;padding:0 1.25rem}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1}
+a{color:var(--blue);overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:flex-end;padding:1.25rem 0}
+nav a{color:var(--ink);text-decoration:none;font-weight:600}
+header{padding:3rem 0 4rem}
+h1{font-size:clamp(3.2rem,12vw,7.5rem);font-weight:800;letter-spacing:-.02em}
+header p{max-width:36rem;margin:1.25rem 0 2rem;font-size:1.25rem;color:var(--mute)}
+.btn{display:inline-block;padding:.7rem 1.3rem;border:2px solid var(--blue);border-radius:2rem;text-decoration:none;font-weight:600;margin:0 .5rem .5rem 0}
+.btn.main{background:var(--blue);color:var(--on)}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+h2{font-size:2rem;margin-bottom:1.75rem}
+.route{list-style:none;padding:0}
+.route li{position:relative;padding:0 0 2.5rem 2.5rem}
+.route li::before{content:"";position:absolute;left:0;top:.2rem;width:1.1rem;height:1.1rem;border:4px solid var(--amber);border-radius:50%;background:var(--bg)}
+.route li:not(:last-child)::after{content:"";position:absolute;left:.48rem;top:1.3rem;bottom:-.2rem;width:3px;background:var(--amber)}
+.route li:last-child{padding-bottom:0}
+h3{font-size:1.4rem;margin-bottom:.4rem}
+.route p{max-width:40rem}
+.tools{color:var(--mute);font-weight:600;margin-top:.4rem}
+dl{display:grid;grid-template-columns:12rem 1fr;gap:.9rem 1.5rem}
+dt{font-weight:600}
+@media(max-width:36rem){dl{grid-template-columns:1fr;gap:.1rem}dd{margin-bottom:.8rem}}
+footer{padding:2rem 0;color:var(--mute)}
+
+header{display:flex;flex-wrap:wrap-reverse;gap:2rem;align-items:center;justify-content:space-between}
+header>div:first-child{flex:1 1 20rem}
+.photo{width:min(17rem,70vw);aspect-ratio:1;border-radius:50%;padding:8px;background:conic-gradient(var(--blue),var(--amber),var(--blue));position:relative;margin:auto;transition:transform .4s}
+.photo span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--bg);font:800 4rem "Bricolage Grotesque",sans-serif;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo:hover{transform:scale(1.06) rotate(3deg)}
+.btn,nav a,.route li,dt,dd,h2{transition:transform .25s,color .25s,box-shadow .25s,background-color .25s}
+.btn:hover{transform:translateY(-4px);box-shadow:0 10px 22px #6a45c955}
+nav a:hover{color:var(--blue);transform:translateY(-3px)}
+.route li:hover{transform:translateX(12px)}
+.route li:hover::before{background:var(--amber);box-shadow:0 0 0 8px #d9628f44}
+.route li:hover h3{color:var(--blue)}
+dt:hover,dd:hover{color:var(--blue)}
+h2::after{content:"";display:block;width:3rem;height:5px;background:var(--amber);border-radius:3px;margin-top:.5rem;transition:width .4s}
+section:hover h2::after{width:9rem}
+@media(prefers-reduced-motion:no-preference){
+header>div:first-child>*{animation:in .8s both}
+header p{animation-delay:.2s!important}
+.btn{animation-delay:.4s!important;animation-fill-mode:backwards!important}
+.photo{animation:pop .9s both,float 5s 1s ease-in-out infinite}
+.js .rv{opacity:0;transform:translateY(50px)}
+.js .rv{transition:opacity .8s,transform .8s}
+.js .rv.on{opacity:1;transform:none}
+}
+@keyframes in{from{opacity:0;transform:translateX(-60px)}}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+.photo{border-radius:2rem;transition:transform .7s cubic-bezier(.22,1,.36,1),box-shadow .7s cubic-bezier(.22,1,.36,1);animation-fill-mode:backwards!important}
+.photo span{border-radius:calc(2rem - 8px)}
+.photo:hover{transform:scale(1.04);box-shadow:0 20px 45px #0066b166}
+@keyframes float{50%{translate:0 -14px}}
+.route{position:relative}
+.route li::after{display:none}
+.route .fill{position:absolute;left:.48rem;top:1.3rem;width:3px;height:0;background:var(--amber);border-radius:3px}
+.route li::before{border-color:var(--line);z-index:1;transition:border-color .3s,background-color .3s}
+.route li.lit::before{border-color:var(--amber)}
+.route li,.route li:last-child,.route li:nth-last-child(2){padding:1rem 0 1rem 2.5rem}
+.route li:hover{transform:none}
+.route li::before,.route li.lit::before{top:50%;margin-top:-.55rem;border-color:#9b3f7a;background:#9b3f7a}
+.route li:hover::before{background:#9b3f7a;box-shadow:none}
+.card{padding:1.25rem 1.4rem;border:1px solid var(--line);border-radius:1rem;transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 18px 34px #6a45c944;border-color:var(--blue)}
+@media(min-width:48rem){
+.route li,.route li:last-child,.route li:nth-last-child(2){padding-left:0}
+.route li::before{left:calc(50% - .55rem)}
+.route .fill{left:calc(50% - 1.5px)}
+.card{width:calc(50% - 2.5rem)}
+.route li:nth-child(even) .card{margin-left:auto}
+}
+.route li.fill,.route li.fill:last-child{padding:0}
+.route li::before,.route li.lit::before{box-sizing:border-box;border-color:var(--amber);background:var(--bg);transition:background-color .3s,border-color .3s}
+.route li:hover::before,.route li:focus-within::before{border-color:#9b3f7a;background:#9b3f7a}
+.route .fill{left:calc(.55rem - 1.5px)}
+@media(min-width:48rem){.route .fill{left:calc(50% - 1.5px)}}
+body{background:radial-gradient(60rem 30rem at 100% 0,#d9628f26,transparent 70%),radial-gradient(50rem 30rem at 0 30%,#6a45c922,transparent 70%),var(--bg)}
+.card{background:color-mix(in srgb,var(--bg) 55%,transparent)}
+:root:root:root{color-scheme:dark;--bg:#0b0d12;--ink:#f2f5f9;--mute:#a9b4c4;--line:#273142;--blue:#4fb0ff;--amber:#e22718;--on:#06121f}
+body{background:radial-gradient(55rem 28rem at 100% 0,#e2271824,transparent 70%),radial-gradient(55rem 30rem at 0 25%,#0066b138,transparent 70%),var(--bg)}
+body::after{content:"";position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:6px;z-index:5;background:linear-gradient(90deg,#81c4ff 33.3%,#16588e 0 66.6%,#e22718 0)}
+.photo{background:conic-gradient(#81c4ff,#16588e,#e22718,#81c4ff)}
+.route .fill{background:linear-gradient(#81c4ff,#16588e,#e22718)}
+.route li::before,.route li.lit::before{border-color:#81c4ff}
+.route li:hover::before,.route li:focus-within::before{border-color:#e22718;background:#16588e}
+h2::after{background:linear-gradient(90deg,#81c4ff 33.3%,#16588e 0 66.6%,#e22718 0)}
+.btn:hover,.card:hover{box-shadow:0 14px 30px #0066b166}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Main"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+<header>
+<div>
+<h1>Nithin<br>Margal</h1>
+<p>Final-year Computer Science and Engineering student in Hyderabad. I work with Java, Python and SQL, and build dashboards that turn data into decisions.</p>
+<a class="btn main" href="#projects">See my projects</a><a class="btn" href="#contact">Contact me</a>
+</div>
+<div class="photo"><span><img src="WhatsApp Image 2026-12-26 at 10.00.11 PM.jpeg" alt="Nithin Margal"></span></div></header>
+<main>
+<section id="about">
+<h2>About me</h2>
+<p style="max-width:40rem">I’m a B.Tech CSE undergraduate (class of 2027) with a strong foundation in data structures and algorithms, DBMS and programming. I enjoy turning business questions into clear technical solutions, and explaining them to people who aren’t technical.</p>
+<p style="max-width:40rem;margin-top:1rem">My work sits where code meets data. I’ve built Smart-Navi, a route-planning application, and Power BI dashboards that make sense of college results and chocolate sales, using SQL, DAX and Excel to get from raw records to something a person can act on.</p>
+<p style="max-width:40rem;margin-top:1rem">Beyond the code, I care about clear documentation, good presentations and working well in a team. I speak English, Telugu and Hindi, and I’m looking for a role where I can solve real problems and keep learning.</p>
+</section>
+<section id="projects">
+<h2>Projects</h2>
+<ol class="route">
+<li><div class="card"><h3>Smart-Navi</h3><p>A route-planning application that analyses location data to recommend routes based on what the user needs, with an interface for managing destinations and insights on route performance.</p><p class="tools">Route planning, location data analysis</p></div></li>
+<li><div class="card"><h3>College performance analytics dashboard</h3><p>Tracks academic results by department, branch, section, faculty and subject across several years. KPI cards and drill-through reports help spot patterns and support academic decisions.</p><p class="tools">Power BI, SQL, DAX</p></div></li>
+<li><div class="card"><h3>Chocolate company sales dashboard</h3><p>Analyses sales, revenue, profit and sales executive performance, highlighting top performers, profitable product categories and regional opportunities.</p><p class="tools">Power BI, SQL, Excel</p></div></li>
+</ol>
+</section>
+<section id="skills">
+<h2>Skills</h2>
+<dl>
+<dt>Programming</dt><dd>Java, Python, SQL</dd>
+<dt>Computer science</dt><dd>Data structures and algorithms, DBMS, operating systems, computer networks, problem solving</dd>
+<dt>Data and analytics</dt><dd>SQL, Pandas, Matplotlib, Power BI, DAX, Microsoft Excel</dd>
+<dt>Tools</dt><dd>Git, GitHub</dd>
+<dt>AI tools</dt><dd>Claude Code, ChatGPT, prompt engineering</dd>
+<dt>Also</dt><dd>Web development, data cleaning and validation, technical documentation</dd>
+<dt>Working with people</dt><dd>Communication, presentations, teamwork</dd>
+<dt>Languages</dt><dd>English, Telugu, Hindi</dd>
+</dl>
+</section>
+<section id="education">
+<h2>Education</h2>
+<dl>
+<dt>2023 to 2027</dt><dd><strong>B.Tech, Computer Science and Engineering</strong><br>CMR Engineering College, Kandlakoya, Medchal</dd>
+<dt>2020 to 2022</dt><dd><strong>Intermediate (MPC)</strong><br>Dr. B. R. Ambedkar Junior College, Bhaglingampally</dd>
+<dt>2019 to 2020</dt><dd><strong>SSC (10th class)</strong><br>Sri Guru Datta High School, Nallakunta</dd>
+</dl>
+</section>
+<section id="contact">
+<h2>Get in touch</h2>
+<p>I’m open to opportunities in software and data. The quickest way to reach me is email.</p>
+<dl style="margin-top:1.25rem">
+<dt>Email</dt><dd><a href="mailto:nithinshannu012@gmail.com">nithinshannu012@gmail.com</a></dd>
+<dt>Mobile</dt><dd><a href="tel:+919666668795">+91 96666 68795</a></dd>
+<dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/nithin-margal-35712031a" target="_blank" rel="noopener">nithin-margal-35712031a</a></dd>
+<dt>GitHub</dt><dd><a href="https://github.com/Nithin1886" target="_blank" rel="noopener">Nithin1886</a></dd>
+</dl>
+</section>
+</main>
+<footer>© 2026 Nithin Margal, Hyderabad</footer>
+</div>
+<script>
+if('IntersectionObserver' in window){
+document.documentElement.classList.add('js');
+const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('section').forEach(x=>{x.classList.add('rv');o.observe(x)});
+}
+</script>
+<script>
+(()=>{
+const route=document.querySelector('.route'),stops=[...route.querySelectorAll('li')],fill=document.createElement('li');
+fill.className='fill';fill.setAttribute('aria-hidden','true');
+const st=document.createElement('style');st.textContent='.route li.fill{padding:0}.route li.fill::before{display:none}.route li.fill:hover{transform:none}';
+document.head.appendChild(st);route.appendChild(fill);
+let wait=false;
+function draw(){
+wait=false;
+const top=route.getBoundingClientRect().top,mid=li=>li.offsetTop+li.offsetHeight/2,start=mid(stops[0]),end=mid(stops[stops.length-1]);
+let y=innerHeight*.65-top;
+if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)y=end;
+y=Math.max(start,Math.min(end,y));
+fill.style.top=start+'px';
+fill.style.height=(y-start)+'px';
+stops.forEach((li,i)=>li.classList.toggle('lit',innerHeight*.65-top>=li.offsetTop+12||(i>0&&y>=li.offsetTop+12)));
+}
+const queue=()=>{if(!wait){wait=true;requestAnimationFrame(draw)}};
+addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);draw();
+})();
+</script>
+</body>
+</html>
